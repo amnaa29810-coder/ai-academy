@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="docRoot" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Academy – أكاديمية الذكاء الاصطناعي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0b1220;
+      --bg-soft: #111b2e;
+      --card: rgba(19, 30, 51, 0.82);
+      --border: rgba(148, 163, 184, 0.16);
+      --sky: #67c3f3;
+      --lavender: #b39ddb;
+      --mint: #7dd3c7;
+      --text: #eef3f9;
+      --muted: #9fb0c7;
+      --glow-a: rgba(103, 195, 243, 0.14);
+      --glow-b: rgba(179, 157, 219, 0.12);
+      --header-bg: rgba(11, 18, 32, 0.84);
+      --btn-ink: #091322;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-soft: #eaf0f7;
+      --card: rgba(255, 255, 255, 0.9);
+      --border: rgba(30, 41, 59, 0.12);
+      --sky: #1d76b8;
+      --lavender: #6d59a8;
+      --mint: #168a7a;
+      --text: #162235;
+      --muted: #566882;
+      --glow-a: rgba(29, 118, 184, 0.10);
+      --glow-b: rgba(109, 89, 168, 0.08);
+      --header-bg: rgba(244, 247, 251, 0.88);
+      --btn-ink: #ffffff;
+      --shadow: 0 10px 26px rgba(22, 34, 53, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(900px 420px at 85% -5%, var(--glow-a), transparent 60%),
+        radial-gradient(700px 380px at 15% 10%, var(--glow-b), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.8;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .nav {
+      max-width: 1040px; margin: auto;
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--text); }
+    .brand span { color: var(--sky); }
+    .nav-links {
+      display: flex; gap: 6px; overflow-x: auto;
+      scrollbar-width: none; padding-bottom: 2px;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    button, .btn {
+      font-family: inherit; cursor: pointer; border: none; border-radius: 12px;
+      padding: 8px 14px; font-size: 0.86rem; font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:active, button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky), var(--lavender));
+      color: var(--btn-ink); font-weight: 700;
+    }
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--muted); border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--sky); }
+    .btn-ghost.active {
+      background: rgba(103, 195, 243, 0.14);
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+    main { max-width: 1040px; margin: auto; padding: 28px 16px 72px; }
+    .section { display: none; }
+    .section.active { display: block; animation: softIn 0.3s ease; }
+    @keyframes softIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero {
+      text-align: center; padding: 44px 18px;
+      background: var(--card);
+      border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 4.8vw, 2.75rem);
+      font-weight: 800; line-height: 1.35; margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--sky); }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 24px; font-size: 0.98rem; }
+    h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-top: 16px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .badge {
+      display: inline-block; font-size: 0.76rem; font-weight: 600;
+      padding: 4px 11px; border-radius: 999px;
+      background: rgba(109, 89, 168, 0.12); color: var(--lavender);
+      border: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin: 22px 0; text-align: center;
+    }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--mint); }
+    .stat-label { color: var(--muted); font-size: 0.85rem; }
+    label { display: block; color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 0.94rem; margin-bottom: 12px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--sky); }
+    .bar {
+      height: 10px; background: var(--bg-soft);
+      border-radius: 999px; overflow: hidden; margin: 10px 0 14px;
+    }
+    .bar > div {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky), var(--mint));
+      transition: width 0.35s ease;
+    }
+    .cert {
+      border: 1px solid var(--border); border-radius: 22px;
+      padding: 30px 22px; text-align: center; margin-top: 18px;
+      background: var(--card); box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--bg-soft); color: var(--text); border: 1px solid var(--sky);
+      padding: 10px 18px; border-radius: 14px; font-weight: 600; font-size: 0.9rem;
+      display: none; z-index: 100; box-shadow: var(--shadow);
+    }
+    @media print {
+      header, .no-print, .toast { display: none !important; }
+      body { background: #fff; color: #0f172a; }
+      .cert { border: 2px solid #334155; background: #fff; color: #0f172a; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">AI <span>Academy</span></div>
+      <div class="nav-links no-print">
+        <button class="btn-ghost active" data-tab="home" onclick="showTab('home', this)">الرئيسية</button>
+        <button class="btn-ghost" data-tab="courses" onclick="showTab('courses', this)">الدورات</button>
+        <button class="btn-ghost" data-tab="tools" onclick="showTab('tools', this)">الأدوات</button>
+        <button class="btn-ghost" data-tab="quiz" onclick="showTab('quiz', this)">الاختبار</button>
+        <button class="btn-ghost" data-tab="projects" onclick="showTab('projects', this)">المشاريع</button>
+        <button class="btn-ghost" data-tab="dashboard" onclick="showTab('dashboard', this)">لوحتي</button>
+        <button class="btn-ghost" data-tab="admin" onclick="showTab('admin', this)">المدير</button>
+        <button class="btn-ghost" id="themeBtn" onclick="toggleTheme()">نهاري</button>
+        <button class="btn-ghost" onclick="toggleLang()">EN / عربي</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="section active">
+      <div class="hero">
+        <span class="badge">تعلم بهدوء ووضوح</span>
+        <h1 id="heroTitle">تعلم <span>الذكاء الاصطناعي</span> من الصفر حتى الاحتراف</h1>
+        <p id="heroDesc">منصة عربية منظمة لفهم الذكاء الاصطناعي، إتقان أدواته اليومية، وتنفيذ مشاريع عملية بخطوات بسيطة.</p>
+        <button class="btn-primary" onclick="goCourses()">ابدأ التعلم الآن</button>
+      </div>
+      <div class="stats">
+        <div class="card"><div class="stat-num">1,250+</div><div class="stat-label">طالب</div></div>
+        <div class="card"><div class="stat-num" id="statCourses">7</div><div class="stat-label">مستويات</div></div>
+        <div class="card"><div class="stat-num">5+</div><div class="stat-label">أدوات AI</div></div>
+      </div>
+      <h2>بداية سريعة</h2>
+      <p class="subtitle">أبرز المستويات المتاحة للانطلاق</p>
+      <div class="grid" id="homeCourses"></div>
+    </section>
+
+    <section id="courses" class="section">
+      <h2>المسار التعليمي</h2>
+      <p class="subtitle">اختر المستوى وابدأ قراءة الدرس وتحديد إتمامه</p>
+      <div class="grid" id="coursesList"></div>
+      <div class="card" id="lessonBox" style="margin-top:20px; display:none;"></div>
+    </section>
+
+    <section id="tools" class="section">
+      <h2>أدوات الذكاء الاصطناعي</h2>
+      <p class="subtitle">أدوات عملية للكتابة والتحليل والتصميم</p>
+      <div class="grid" id="toolsList"></div>
+    </section>
+
+    <section id="quiz" class="section">
+      <h2>اختبار تقييمي</h2>
+      <p class="subtitle">اختبر فهمك للمفاهيم الأساسية</p>
+      <div class="card" id="quizBox"></div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>مشاريع تطبيقية</h2>
+      <p class="subtitle">أفكار عملية لتثبيت ما تعلمته</p>
+      <div class="grid">
+        <div class="card"><span class="badge">مبتدئ</span><h3>مساعد تلخيص المقالات</h3><p class="subtitle" style="margin:0;">صمّم أمراً يختصر أي مقال في 5 نقاط واضحة.</p></div>
+        <div class="card"><span class="badge">متوسط</span><h3>هوية بصرية لمتجر</h3><p class="subtitle" style="margin:0;">نسّق ألواناً وشعاراً متناسقاً باستخدام أدوات التوليد.</p></div>
+        <div class="card"><span class="badge">متقدم</span><h3>سير عمل أتمتة المحتوى</h3><p class="subtitle" style="margin:0;">رتّب خطوات إعداد المحتوى الأسبوعي مع مراجعة بشرية.</p></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <h2>لوحة الطالب</h2>
+      <p class="subtitle">متابعة التقدم وإصدار الشهادة</p>
+      <div class="card">
+        <label for="studentNameInput">اسم الطالب للشهادة</label>
+        <input id="studentNameInput" placeholder="اكتب اسمك الكامل" oninput="saveStudentName(this.value)" />
+        <div>نسبة التقدم: <strong id="progressText">0%</strong></div>
+        <div class="bar"><div id="progressBar" style="width:0%"></div></div>
+        <div>نتيجة الاختبار: <strong id="quizScoreText">لم يُختبر بعد</strong></div>
+      </div>
+      <div class="cert">
+        <span class="badge">شهادة إتمام</span>
+        <h3 style="font-size:1.25rem;">AI Academy – أكاديمية الذكاء الاصطناعي</h3>
+        <p class="subtitle" style="margin:8px 0 4px;">تشهد الأكاديمية بأن</p>
+        <div id="certName" style="font-size:1.6rem; font-weight:800; color:var(--sky); margin:6px 0;">طالب الأكاديمية</div>
+        <p class="subtitle" style="margin:0;">قد أتمّ متطلبات التعلم بنجاح.</p>
+        <button class="btn-primary no-print" style="margin-top:18px;" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+    </section>
+
+    <section id="admin" class="section">
+      <h2>إدارة الدورات</h2>
+      <p class="subtitle">أضف مستوى جديداً ليظهر مباشرة في قائمة الدورات</p>
+      <div class="card">
+        <input id="newLevel" type="number" placeholder="رقم المستوى (مثلاً 8)" />
+        <input id="newTitle" placeholder="عنوان الدورة" />
+        <textarea id="newDesc" rows="3" placeholder="وصف مختصر للدورة"></textarea>
+        <button class="btn-primary" onclick="addCourse()">حفظ الدورة</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const defaultCourses = [
+      { level: 1, title: "أساسيات الذكاء الاصطناعي", desc: "مفاهيم الذكاء الاصطناعي وتطبيقاته اليومية بدون برمجة.", lesson: "الذكاء الاصطناعي هو قدرة الأنظمة على محاكاة الذكاء البشري في التحليل والتنبؤ." },
+      { level: 2, title: "تعلم الآلة Machine Learning", desc: "كيف تتعلم النماذج من البيانات وتكتشف الأنماط.", lesson: "يعتمد تعلم الآلة على تدريب خوارزميات على بيانات تاريخية للتنبؤ بنتائج جديدة." },
+      { level: 3, title: "التعلم العميق Deep Learning", desc: "معالجة الصور والنصوص عبر طبقات متعددة.", lesson: "يستخدم التعلم العميق شبكات متعددة الطبقات لاستخراج ميزات معقدة تلقائياً." },
+      { level: 4, title: "الشبكات العصبية Neural Networks", desc: "بنية العقد والأوزان وكيف يحدث التدريب.", lesson: "تتكون الشبكة العصبية من طبقة إدخال وطبقات مخفية وطبقة إخراج." },
+      { level: 5, title: "الذكاء الاصطناعي التوليدي Generative AI", desc: "توليد النصوص والصور والصوت والفيديو.", lesson: "النماذج التوليدية تنتج محتوى جديداً مشابهاً لما تدربت عليه." },
+      { level: 6, title: "هندسة الأوامر Prompt Engineering", desc: "صياغة أوامر دقيقة للحصول على أفضل مخرجات.", lesson: "حدد الدور، السياق، القيود، وشكل المخرج لتحصل على نتيجة احترافية." },
+      { level: 7, title: "تطبيقات الذكاء الاصطناعي العملية", desc: "دمج الذكاء الاصطناعي في العمل والإنتاجية.", lesson: "ابدأ بأتمتة المهام المتكررة مع مراجعة بشرية للنتائج." }
+    ];
+
+    const toolsData = [
+      { name: "ChatGPT", cat: "كتابة ومحادثة", desc: "مساعد ذكي للصياغة، التلخيص، والأفكار.", url: "https://chat.openai.com" },
+      { name: "Claude", cat: "تحليل وكتابة", desc: "مناسب لقراءة الملفات الطويلة والكتابة المنظمة.", url: "https://claude.ai" },
+      { name: "Gemini", cat: "متعدد الوسائط", desc: "يدعم النصوص والصور والفيديو من Google.", url: "https://gemini.google.com" },
+      { name: "Microsoft Copilot", cat: "إنتاجية", desc: "مساعد مدمج في بيئة العمل والمستندات.", url: "https://copilot.microsoft.com" },
+      { name: "Canva AI", cat: "تصميم", desc: "توليد تصاميم وعروض بسرعة.", url: "https://canva.com" }
+    ];
+
+    const quizQuestions = [
+      { q: "ما أفضل ممارسة في هندسة الأوامر (Prompt Engineering)؟", opts: ["تحديد الدور والسياق والمخرج", "كتابة كلمة واحدة فقط", "تجاهل التحقق من النتيجة"], ans: 0 },
+      { q: "أي مما يلي يصف الذكاء الاصطناعي التوليدي؟", opts: ["إنتاج محتوى جديد كالنصوص والصور", "تنظيف القرص الصلب", "تعريف كرت الشاشة"], ans: 0 }
+    ];
+
+    const state = {
+      courses: JSON.parse(localStorage.getItem("ai_courses") || "null") || defaultCourses,
+      completed: JSON.parse(localStorage.getItem("ai_completed") || "[]"),
+      quizScore: localStorage.getItem("ai_quiz_score"),
+      studentName: localStorage.getItem("ai_student_name") || "طالب الأكاديمية",
+      theme: localStorage.getItem("ai_theme") || "dark"
+    };
+
+    function applyTheme() {
+      document.getElementById("docRoot").setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "نهاري" : "ليلي";
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("ai_theme", state.theme);
+      applyTheme();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      setTimeout(() => el.style.display = "none", 2200);
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".nav-links button[data-tab]").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderAll();
+    }
+
+    function goCourses() {
+      showTab("courses", document.querySelector('.nav-links button[data-tab="courses"]'));
+    }
+
+    function renderCourses() {
+      const cardHtml = c => `
+        <div class="card">
+          <span class="badge">المستوى ${c.level}</span>
+          <h3>${c.title}</h3>
+          <p class="subtitle">${c.desc}</p>
+          <button class="btn-primary" onclick="openLesson(${c.level})">فتح الدرس</button>
+        </div>`;
+      document.getElementById("homeCourses").innerHTML = state.courses.slice(0, 3).map(cardHtml).join("");
+      document.getElementById("coursesList").innerHTML = state.courses.map(cardHtml).join("");
+      document.getElementById("statCourses").textContent = state.courses.length;
+    }
+
+    function openLesson(level) {
+      const c = state.courses.find(x => x.level === level);
+      const box = document.getElementById("lessonBox");
+      const done = state.completed.includes(level);
+      box.style.display = "block";
+      box.innerHTML = `
+        <span class="badge">المستوى ${c.level}</span>
+        <h3>${c.title}</h3>
+        <p style="margin:10px 0 16px; color:var(--text);">${c.lesson}</p>
+        <button class="btn-primary" onclick="markDone(${c.level})">${done ? "مكتمل" : "تحديد كدرس مكتمل"}</button>
+      `;
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function markDone(level) {
+      if (!state.completed.includes(level)) {
+        state.completed.push(level);
+        localStorage.setItem("ai_completed", JSON.stringify(state.completed));
+        toast("تم حفظ إتمام الدرس");
+      }
+      openLesson(level);
+      renderDashboard();
+    }
+
+    function renderTools() {
+      document.getElementById("toolsList").innerHTML = toolsData.map(t => `
+        <div class="card">
+          <span class="badge">${t.cat}</span>
+          <h3>${t.name}</h3>
+          <p class="subtitle">${t.desc}</p>
+          <a class="btn btn-ghost" href="${t.url}" target="_blank" rel="noopener">زيارة الأداة</a>
+        </div>
+      `).join("");
+    }
+
+    function renderQuiz() {
+      document.getElementById("quizBox").innerHTML = quizQuestions.map((q, idx) => `
+        <div style="margin-bottom:18px;">
+          <p style="margin-bottom:8px;"><strong>${idx + 1}. ${q.q}</strong></p>
+          ${q.opts.map((o, i) => `
+            <label style="display:flex; align-items:center; gap:8px; margin:6px 0; cursor:pointer;">
+              <input type="radio" name="q${idx}" value="${i}" style="width:auto; margin:0;" />
+              <span>${o}</span>
+            </label>
+          `).join("")}
+        </div>
+      `).join("") + `<button class="btn-primary" onclick="submitQuiz()">إرسال الإجابات</button>`;
+    }
+
+    function submitQuiz() {
+      let correct = 0;
+      quizQuestions.forEach((q, idx) => {
+        const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (chosen && Number(chosen.value) === q.ans) correct++;
+      });
+      const pct = Math.round((correct / quizQuestions.length) * 100);
+      state.quizScore = pct;
+      localStorage.setItem("ai_quiz_score", pct);
+      toast(`نتيجتك: ${pct}%`);
+      renderDashboard();
+    }
+
+    function saveStudentName(val) {
+      state.studentName = val || "طالب الأكاديمية";
+      localStorage.setItem("ai_student_name", state.studentName);
+      document.getElementById("certName").textContent = state.studentName;
+    }
+
+    function addCourse() {
+      const level = Number(document.getElementById("newLevel").value) || (state.courses.length + 1);
+      const title = document.getElementById("newTitle").value.trim();
+      const desc = document.getElementById("newDesc").value.trim() || "دورة جديدة في أكاديمية الذكاء الاصطناعي.";
+      if (!title) return toast("اكتب عنوان الدورة أولاً");
+      state.courses.push({ level, title, desc, lesson: "محتوى الدرس قيد التحديث." });
+      localStorage.setItem("ai_courses", JSON.stringify(state.courses));
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newDesc").value = "";
+      toast("تمت إضافة الدورة");
+      renderCourses();
+    }
+
+    function renderDashboard() {
+      const pct = Math.round((state.completed.length / Math.max(state.courses.length, 1)) * 100);
+      document.getElementById("progressText").textContent = pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("quizScoreText").textContent = state.quizScore !== null ? state.quizScore + "%" : "لم يُختبر بعد";
+      document.getElementById("studentNameInput").value = state.studentName === "طالب الأكاديمية" ? "" : state.studentName;
+      document.getElementById("certName").textContent = state.studentName;
+    }
+
+    let isEn = false;
+    function toggleLang() {
+      isEn = !isEn;
+      const root = document.getElementById("docRoot");
+      root.dir = isEn ? "ltr" : "rtl";
+      root.lang = isEn ? "en" : "ar";
+      document.getElementById("heroTitle").innerHTML = isEn
+        ? "Learn <span>AI</span> from Zero to Mastery"
+        : "تعلم <span>الذكاء الاصطناعي</span> من الصفر حتى الاحتراف";
+      document.getElementById("heroDesc").textContent = isEn
+        ? "A calm, structured platform for AI fundamentals, tools, quizzes, and certificates."
+        : "منصة عربية منظمة لفهم الذكاء الاصطناعي، إتقان أدواته اليومية، وتنفيذ مشاريع عملية بخطوات بسيطة.";
+    }
+
+    function renderAll() {
+      renderCourses();
+      renderTools();
+      renderQuiz();
+      renderDashboard();
+    }
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
